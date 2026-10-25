@@ -1,0 +1,1 @@
+Nice and impressive report. Try to think about why you choose GRU + Classification Head rather than Transfromer + Classification Head. The latter could make you have more experience on modern architecture and help for your job finding.
