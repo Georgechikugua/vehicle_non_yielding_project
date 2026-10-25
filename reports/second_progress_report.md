@@ -5,7 +5,7 @@ Levi Li | Roy Yuan | Hogan Zhao
 
 ## 1. Data and Evaluation Scope
 
-Crosswalk [1] contains approximately 10 hours of fixed-camera video from one Bangkok intersection with two crosswalks. We verified 7,724 released event labels: 1,972 violations and 5,752 non-violations. The task at this stage is classification of localized interaction clips.
+The official Crosswalk release [1] provides about 10 hours at two crosswalks in one Bangkok intersection: 7,724 events (1,972 violations; 5,752 non-violations). We classify localized clips. We do not redistribute original videos or dataset packages; obtain data from the official source [1].
 
 Training remains 311 events from six videos (59 violations). Validation was expanded from 83 events in two videos to 416 in seven videos, adding 333 events including 87 violations. The five additions were fixed from the existing validation assignment and Figshare part-1 availability before scoring. Training and validation source videos are disjoint; the 3,948 official test clips remain reserved.
 

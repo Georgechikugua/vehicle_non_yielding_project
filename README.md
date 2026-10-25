@@ -32,6 +32,10 @@
 
 平均池化基线已实现并完成首轮训练；GRU、Transformer 比较与部分骨干微调仍待开展。
 
+## 数据来源与获取
+
+数据来自 [Crosswalk 官方发布](https://github.com/Nanasaki-Ai/Crosswalk#dataset-download)。本项目不托管或再分发原始视频和数据集下载包；请从官方渠道获取数据，并遵循原作者的使用与引用要求。仓库保留实验所用的划分清单、事件索引和评估结果。
+
 ## 数据准备
 
 需要 Python 3.12–3.13、支持 RAR 的 `tar` 和 FFmpeg。从项目根目录执行：
