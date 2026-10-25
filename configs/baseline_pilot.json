@@ -1,0 +1,50 @@
+{
+  "benchmark": "cross-video",
+  "seed": 42,
+  "official_test_policy": "untouched; no test video features or metrics in this pilot",
+  "validation_fraction": 0.2,
+  "full_validation_videos": [
+    "video_003",
+    "video_013",
+    "video_015",
+    "video_017",
+    "video_031",
+    "video_033",
+    "video_037",
+    "video_083",
+    "video_089",
+    "video_097",
+    "video_103",
+    "video_113"
+  ],
+  "development_video_fixed_to_training": "video_019",
+  "pilot_selection": "six smallest training videos and two smallest validation videos available in Figshare part 1, by published file size; no performance-based selection",
+  "train_videos": [
+    "video_019",
+    "video_021",
+    "video_023",
+    "video_025",
+    "video_027",
+    "video_029"
+  ],
+  "validation_videos": [
+    "video_015",
+    "video_017"
+  ],
+  "frame_count": 16,
+  "crop_policy": "official_vr_scene_direction",
+  "backbone": "resnet18",
+  "weights": "IMAGENET1K_V1",
+  "image_size": [
+    224,
+    224
+  ],
+  "feature_batch_size": 64,
+  "epochs": 80,
+  "batch_size": 64,
+  "learning_rate": 0.001,
+  "weight_decay": 0.01,
+  "class_weighting": "inverse frequency calculated on pilot training labels",
+  "threshold": 0.5,
+  "checkpoint_selection": "highest validation violation F1, with validation loss as tie-breaker"
+}

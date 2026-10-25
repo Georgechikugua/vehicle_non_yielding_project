@@ -1,0 +1,33 @@
+{
+  "experiment": "fixed_pilot_head_sequential_validation_v1",
+  "mode": "inference_only",
+  "base_config": "configs/baseline_pilot.json",
+  "checkpoint": "outputs/baseline_pilot/best_head.pt",
+  "checkpoint_sha256": "8f5bd36c36e1dc5608a5703e6f2db46aafdb1cef1a12ae974a64286833700442",
+  "encoder_weights": "weights/torch_hub/checkpoints/resnet18-f37072fd.pth",
+  "encoder_sha256": "f37072fd47e89c5e827621c5baffa7500819f7896bbacec160b1a16c560e07ec",
+  "expected_epoch": 22,
+  "threshold": 0.5,
+  "train_videos": [],
+  "validation_videos": [
+    "video_003",
+    "video_013",
+    "video_031",
+    "video_033",
+    "video_037"
+  ],
+  "original_validation_videos": [
+    "video_015",
+    "video_017"
+  ],
+  "expected_added_events": 333,
+  "expected_added_violations": 87,
+  "expected_original_events": 83,
+  "selection": "all remaining preassigned validation videos in Figshare part 1; fixed before obtaining new predictions",
+  "model_policy": "reuse epoch-22 checkpoint and training-fitted mean/std; no parameter updates, epoch reselection or threshold tuning",
+  "reporting_policy": "separate original and added cohorts using corrected sequential decode; preserve all legacy-score records",
+  "official_test_policy": "untouched; no official test video features or evaluation",
+  "decode_policy": "sequential_from_frame_zero",
+  "correction": "Avoid random-seek frame-index drift; re-evaluate both original and added validation inputs without retraining",
+  "legacy_report": "reports/validation_expansion/metrics.json"
+}

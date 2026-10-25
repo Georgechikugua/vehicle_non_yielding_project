@@ -1,0 +1,44 @@
+{
+  "reference": "sequential decode from source frame zero; no random seeks",
+  "comparisons": 6656,
+  "exact_matches": 6656,
+  "mismatches": 0,
+  "per_video": {
+    "video_003": {
+      "comparisons": 848,
+      "exact_matches": 848,
+      "mismatches": 0
+    },
+    "video_013": {
+      "comparisons": 784,
+      "exact_matches": 784,
+      "mismatches": 0
+    },
+    "video_015": {
+      "comparisons": 384,
+      "exact_matches": 384,
+      "mismatches": 0
+    },
+    "video_017": {
+      "comparisons": 944,
+      "exact_matches": 944,
+      "mismatches": 0
+    },
+    "video_031": {
+      "comparisons": 1280,
+      "exact_matches": 1280,
+      "mismatches": 0
+    },
+    "video_033": {
+      "comparisons": 1088,
+      "exact_matches": 1088,
+      "mismatches": 0
+    },
+    "video_037": {
+      "comparisons": 1328,
+      "exact_matches": 1328,
+      "mismatches": 0
+    }
+  },
+  "mismatch_examples": []
+}

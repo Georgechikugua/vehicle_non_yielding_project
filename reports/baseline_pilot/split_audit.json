@@ -1,0 +1,181 @@
+{
+  "benchmark": "cross-video",
+  "seed": 42,
+  "source_video_overlap": false,
+  "official_test_unchanged": true,
+  "partitions": {
+    "train": {
+      "events": 3025,
+      "videos": [
+        "video_001",
+        "video_005",
+        "video_007",
+        "video_009",
+        "video_011",
+        "video_019",
+        "video_021",
+        "video_023",
+        "video_025",
+        "video_027",
+        "video_029",
+        "video_035",
+        "video_039",
+        "video_041",
+        "video_043",
+        "video_045",
+        "video_047",
+        "video_049",
+        "video_051",
+        "video_053",
+        "video_055",
+        "video_057",
+        "video_059",
+        "video_061",
+        "video_063",
+        "video_065",
+        "video_067",
+        "video_069",
+        "video_071",
+        "video_073",
+        "video_075",
+        "video_077",
+        "video_079",
+        "video_081",
+        "video_085",
+        "video_087",
+        "video_091",
+        "video_093",
+        "video_095",
+        "video_099",
+        "video_101",
+        "video_105",
+        "video_107",
+        "video_109",
+        "video_111",
+        "video_115",
+        "video_117",
+        "video_119"
+      ],
+      "classes": {
+        "non_violation": 2233,
+        "violation": 792
+      }
+    },
+    "validation": {
+      "events": 751,
+      "videos": [
+        "video_003",
+        "video_013",
+        "video_015",
+        "video_017",
+        "video_031",
+        "video_033",
+        "video_037",
+        "video_083",
+        "video_089",
+        "video_097",
+        "video_103",
+        "video_113"
+      ],
+      "classes": {
+        "violation": 182,
+        "non_violation": 569
+      }
+    },
+    "test": {
+      "events": 3948,
+      "videos": [
+        "video_002",
+        "video_004",
+        "video_006",
+        "video_008",
+        "video_010",
+        "video_012",
+        "video_014",
+        "video_016",
+        "video_018",
+        "video_020",
+        "video_022",
+        "video_024",
+        "video_026",
+        "video_028",
+        "video_030",
+        "video_032",
+        "video_034",
+        "video_036",
+        "video_038",
+        "video_040",
+        "video_042",
+        "video_044",
+        "video_046",
+        "video_048",
+        "video_050",
+        "video_052",
+        "video_054",
+        "video_056",
+        "video_058",
+        "video_060",
+        "video_062",
+        "video_064",
+        "video_066",
+        "video_068",
+        "video_070",
+        "video_072",
+        "video_074",
+        "video_076",
+        "video_078",
+        "video_080",
+        "video_082",
+        "video_084",
+        "video_086",
+        "video_088",
+        "video_090",
+        "video_092",
+        "video_094",
+        "video_096",
+        "video_098",
+        "video_100",
+        "video_102",
+        "video_104",
+        "video_106",
+        "video_108",
+        "video_110",
+        "video_112",
+        "video_114",
+        "video_116",
+        "video_118",
+        "video_120"
+      ],
+      "classes": {
+        "non_violation": 2950,
+        "violation": 998
+      }
+    },
+    "pilot_train": {
+      "events": 311,
+      "videos": [
+        "video_019",
+        "video_021",
+        "video_023",
+        "video_025",
+        "video_027",
+        "video_029"
+      ],
+      "classes": {
+        "violation": 59,
+        "non_violation": 252
+      }
+    },
+    "pilot_validation": {
+      "events": 83,
+      "videos": [
+        "video_015",
+        "video_017"
+      ],
+      "classes": {
+        "non_violation": 68,
+        "violation": 15
+      }
+    }
+  }
+}

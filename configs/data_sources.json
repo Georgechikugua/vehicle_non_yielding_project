@@ -1,0 +1,24 @@
+{
+  "upstream_repository": "https://github.com/Nanasaki-Ai/Crosswalk",
+  "upstream_revision": "2f7b472daaa267c199edc1ecb5aed4ebfc0bf9d3",
+  "reference_files": [
+    "README.md", "json_to_txt.py", "preprocessing_vr.py", "preprocessing_rr.py",
+    "dataset_reader.py", "main.py", "filtering_3.py", "tools.py",
+    "label/cv1/train_labels.pkl", "label/cv1/test_labels.pkl",
+    "label/cs1/train_labels.pkl", "label/cs1/test_labels.pkl"
+  ],
+  "annotations": {
+    "url": "https://drive.usercontent.google.com/download?id=1pKrevRdrWC7-hDcp8O-jYVJMv-YMPayW&export=download&confirm=t",
+    "filename": "annotations.rar",
+    "size": 1293050
+  },
+  "event_locations": {
+    "url": "https://drive.usercontent.google.com/download?id=1JCwaziKEMoWawvzuc8Oy2M0VPM7wy9OX&export=download&confirm=t",
+    "filename": "event_locations.archive",
+    "size": 625223
+  },
+  "figshare_article": 29983897,
+  "development_video": "video_019.avi",
+  "reference_frame_base": 1,
+  "manifest_frame_base": 0
+}

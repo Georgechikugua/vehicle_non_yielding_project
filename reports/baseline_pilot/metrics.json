@@ -1,0 +1,183 @@
+{
+  "experiment": "resnet18_mean_pool_pilot_v1",
+  "evaluation_level": "clip classification",
+  "scope": "pilot subset of official cross-video training partition; not a full benchmark result",
+  "official_test_evaluated": false,
+  "backbone_frozen": true,
+  "trainable_parameters": 1026,
+  "selected_epoch": 22,
+  "config": {
+    "benchmark": "cross-video",
+    "seed": 42,
+    "official_test_policy": "untouched; no test video features or metrics in this pilot",
+    "validation_fraction": 0.2,
+    "full_validation_videos": [
+      "video_003",
+      "video_013",
+      "video_015",
+      "video_017",
+      "video_031",
+      "video_033",
+      "video_037",
+      "video_083",
+      "video_089",
+      "video_097",
+      "video_103",
+      "video_113"
+    ],
+    "development_video_fixed_to_training": "video_019",
+    "pilot_selection": "six smallest training videos and two smallest validation videos available in Figshare part 1, by published file size; no performance-based selection",
+    "train_videos": [
+      "video_019",
+      "video_021",
+      "video_023",
+      "video_025",
+      "video_027",
+      "video_029"
+    ],
+    "validation_videos": [
+      "video_015",
+      "video_017"
+    ],
+    "frame_count": 16,
+    "crop_policy": "official_vr_scene_direction",
+    "backbone": "resnet18",
+    "weights": "IMAGENET1K_V1",
+    "image_size": [
+      224,
+      224
+    ],
+    "feature_batch_size": 64,
+    "epochs": 80,
+    "batch_size": 64,
+    "learning_rate": 0.001,
+    "weight_decay": 0.01,
+    "class_weighting": "inverse frequency calculated on pilot training labels",
+    "threshold": 0.5,
+    "checkpoint_selection": "highest validation violation F1, with validation loss as tie-breaker"
+  },
+  "feature_extraction": {
+    "backbone": "resnet18",
+    "weights": "IMAGENET1K_V1",
+    "frame_count": 16,
+    "image_size": [
+      224,
+      224
+    ],
+    "crop_policy": "official_vr_scene_direction",
+    "normalization": "ImageNet mean/std",
+    "torch": "2.13.0+cu130",
+    "torchvision": "0.28.0+cu130"
+  },
+  "training_data": {
+    "events": 311,
+    "videos": [
+      "video_019",
+      "video_021",
+      "video_023",
+      "video_025",
+      "video_027",
+      "video_029"
+    ],
+    "classes": {
+      "violation": 59,
+      "non_violation": 252
+    }
+  },
+  "validation_data": {
+    "events": 83,
+    "videos": [
+      "video_015",
+      "video_017"
+    ],
+    "classes": {
+      "non_violation": 68,
+      "violation": 15
+    }
+  },
+  "training_metrics": {
+    "accuracy": 0.7588424437299035,
+    "violation_precision": 0.44029850746268656,
+    "violation_recall": 1.0,
+    "violation_f1": 0.6113989637305699,
+    "average_precision": 0.7846270865920847,
+    "pr_auc_trapezoidal": 0.7741278618242899,
+    "violation_prevalence": 0.18971061093247588,
+    "threshold": 0.5,
+    "confusion_matrix_label_order": [
+      "non_violation",
+      "violation"
+    ],
+    "confusion_matrix": [
+      [
+        177,
+        75
+      ],
+      [
+        0,
+        59
+      ]
+    ]
+  },
+  "validation_metrics": {
+    "accuracy": 0.8192771084337349,
+    "violation_precision": 0.5,
+    "violation_recall": 0.8,
+    "violation_f1": 0.6153846153846154,
+    "average_precision": 0.6639149068070637,
+    "pr_auc_trapezoidal": 0.6561391432145224,
+    "violation_prevalence": 0.18072289156626506,
+    "threshold": 0.5,
+    "confusion_matrix_label_order": [
+      "non_violation",
+      "violation"
+    ],
+    "confusion_matrix": [
+      [
+        56,
+        12
+      ],
+      [
+        3,
+        12
+      ]
+    ]
+  },
+  "always_non_violation_validation": {
+    "accuracy": 0.8192771084337349,
+    "violation_precision": 0.0,
+    "violation_recall": 0.0,
+    "violation_f1": 0.0,
+    "average_precision": 0.18072289156626506,
+    "pr_auc_trapezoidal": 0.5903614457831325,
+    "violation_prevalence": 0.18072289156626506,
+    "threshold": 0.5,
+    "confusion_matrix_label_order": [
+      "non_violation",
+      "violation"
+    ],
+    "confusion_matrix": [
+      [
+        68,
+        0
+      ],
+      [
+        15,
+        0
+      ]
+    ]
+  },
+  "software": {
+    "torch": "2.13.0+cu130",
+    "torchvision": "0.28.0+cu130",
+    "numpy": "2.5.4",
+    "scikit-learn": "1.9.1"
+  },
+  "limitations": [
+    "Only six training and two validation source videos",
+    "One seed and one pilot configuration",
+    "Checkpoint selection uses validation F1; these are validation results, not untouched test results",
+    "RGB region crops do not explicitly identify the key vehicle",
+    "No GRU or Transformer comparison yet"
+  ]
+}

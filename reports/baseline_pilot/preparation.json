@@ -1,0 +1,17 @@
+{
+  "events": 394,
+  "training_events": 311,
+  "validation_events": 83,
+  "source_videos": 8,
+  "feature_shape": [
+    394,
+    16,
+    512
+  ],
+  "backbone": "ResNet18 IMAGENET1K_V1",
+  "backbone_frozen": true,
+  "classifier_training_started": false,
+  "official_test_features_extracted": false,
+  "checks_passed": 22,
+  "snapshot_stage": "before_training"
+}

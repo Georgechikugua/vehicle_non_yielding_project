@@ -1,0 +1,94 @@
+{
+  "experiment": "fixed_pilot_head_sequential_validation_v1",
+  "config": {
+    "experiment": "fixed_pilot_head_sequential_validation_v1",
+    "mode": "inference_only",
+    "base_config": "configs/baseline_pilot.json",
+    "checkpoint": "outputs/baseline_pilot/best_head.pt",
+    "checkpoint_sha256": "8f5bd36c36e1dc5608a5703e6f2db46aafdb1cef1a12ae974a64286833700442",
+    "encoder_weights": "weights/torch_hub/checkpoints/resnet18-f37072fd.pth",
+    "encoder_sha256": "f37072fd47e89c5e827621c5baffa7500819f7896bbacec160b1a16c560e07ec",
+    "expected_epoch": 22,
+    "threshold": 0.5,
+    "train_videos": [],
+    "validation_videos": [
+      "video_003",
+      "video_013",
+      "video_031",
+      "video_033",
+      "video_037"
+    ],
+    "original_validation_videos": [
+      "video_015",
+      "video_017"
+    ],
+    "expected_added_events": 333,
+    "expected_added_violations": 87,
+    "expected_original_events": 83,
+    "selection": "all remaining preassigned validation videos in Figshare part 1; fixed before obtaining new predictions",
+    "model_policy": "reuse epoch-22 checkpoint and training-fitted mean/std; no parameter updates, epoch reselection or threshold tuning",
+    "reporting_policy": "separate original and added cohorts using corrected sequential decode; preserve all legacy-score records",
+    "official_test_policy": "untouched; no official test video features or evaluation",
+    "decode_policy": "sequential_from_frame_zero",
+    "correction": "Avoid random-seek frame-index drift; re-evaluate both original and added validation inputs without retraining",
+    "legacy_report": "reports/validation_expansion/metrics.json"
+  },
+  "locked_before_new_predictions": true,
+  "checkpoint_sha256": "8f5bd36c36e1dc5608a5703e6f2db46aafdb1cef1a12ae974a64286833700442",
+  "protected_source_text_sha256_lf": {
+    "configs/baseline_pilot.json": "380a737d23ec205a31b6dfa96044f154ea3cdc74f3105af0f9ddef8fdd6fafa8",
+    "manifests/cv1_pilot_train.csv": "f99a31149bf969394fc89a925e209ca9105c5057cd71206bc5bb6f5a43921700",
+    "manifests/cv1_pilot_validation.csv": "54f44714a92f96d04029fb35d58507c6a45841111c2036895715be2b27e631be",
+    "manifests/cv1_validation.csv": "c91cd4ff74910226f9c68112b0eceb3b255333caed7f2b0d9d75a8c9930dc6ff",
+    "reports/baseline_pilot/metrics.json": "e385874d5313f8cfddd28114403e683f9f9c2e82a5f2d06bc6fbc13de7b5ec61",
+    "reports/baseline_pilot/history.csv": "a8c34400361c4a31aef887c8fe176b6f6919f71ff87c12315286e8557bbce3d9",
+    "reports/baseline_pilot/validation_predictions.csv": "b4d7e1a442b870b5c57542f8e407655d396dd669b37513cf2f25d6e4912a8c8b"
+  },
+  "source_hash_policy": "UTF-8 text normalized to LF before SHA-256",
+  "added_events": 333,
+  "added_violations": 87,
+  "added_source_videos": {
+    "video_003": {
+      "fps": 30.0,
+      "frame_count": 9000,
+      "width": 1200,
+      "height": 1100,
+      "bytes": 545397864,
+      "published_md5": "ad306622f25ba625f11451215ac2bd36"
+    },
+    "video_013": {
+      "fps": 30.0,
+      "frame_count": 9000,
+      "width": 1200,
+      "height": 1100,
+      "bytes": 495144500,
+      "published_md5": "830bac3356ed0698d7ff8a80b24db962"
+    },
+    "video_031": {
+      "fps": 30.0,
+      "frame_count": 9000,
+      "width": 1200,
+      "height": 1100,
+      "bytes": 541555030,
+      "published_md5": "cd3142b8e7eec1dc82f735b3cbfb9e59"
+    },
+    "video_033": {
+      "fps": 30.0,
+      "frame_count": 9000,
+      "width": 1200,
+      "height": 1100,
+      "bytes": 453755876,
+      "published_md5": "f26575138abb0c52af28462f9617e9a8"
+    },
+    "video_037": {
+      "fps": 30.0,
+      "frame_count": 9000,
+      "width": 1200,
+      "height": 1100,
+      "bytes": 641530730,
+      "published_md5": "3fc85456141441a77db252b3fcf82569"
+    }
+  },
+  "source_video_overlap": false,
+  "official_test_evaluated": false
+}

@@ -1,0 +1,93 @@
+{
+  "official_clip_count": 7724,
+  "official_class_counts": {
+    "non_violation": 5752,
+    "violation": 1972
+  },
+  "official_splits": {
+    "cv1": {
+      "train": {
+        "non_violation": 2802,
+        "violation": 974
+      },
+      "test": {
+        "non_violation": 2950,
+        "violation": 998
+      }
+    },
+    "cs1": {
+      "train": {
+        "non_violation": 3021,
+        "violation": 1125
+      },
+      "test": {
+        "non_violation": 2731,
+        "violation": 847
+      }
+    }
+  },
+  "raw_json_files": 3944,
+  "raw_annotation_event_count": 1972,
+  "raw_annotation_class_counts": {
+    "violation": 1972
+  },
+  "raw_annotation_issues": [],
+  "missing_event_locations": [],
+  "available_videos": {
+    "video_015": {
+      "fps": 30.0,
+      "frame_count": 9000,
+      "width": 1200,
+      "height": 1100
+    },
+    "video_017": {
+      "fps": 30.0,
+      "frame_count": 9000,
+      "width": 1200,
+      "height": 1100
+    },
+    "video_019": {
+      "fps": 30.0,
+      "frame_count": 9000,
+      "width": 1200,
+      "height": 1100
+    },
+    "video_021": {
+      "fps": 30.0,
+      "frame_count": 9000,
+      "width": 1200,
+      "height": 1100
+    },
+    "video_023": {
+      "fps": 30.0,
+      "frame_count": 9000,
+      "width": 1200,
+      "height": 1100
+    },
+    "video_025": {
+      "fps": 30.0,
+      "frame_count": 9000,
+      "width": 1200,
+      "height": 1100
+    },
+    "video_027": {
+      "fps": 30.0,
+      "frame_count": 9000,
+      "width": 1200,
+      "height": 1100
+    },
+    "video_029": {
+      "fps": 30.0,
+      "frame_count": 9000,
+      "width": 1200,
+      "height": 1100
+    }
+  },
+  "readable_sample_count": 394,
+  "readable_sample_class_counts": {
+    "non_violation": 320,
+    "violation": 74
+  },
+  "frame_indexing": "zero-based, both endpoints inclusive; released event text indices reduced by one",
+  "sample_usage": "development checks only; source videos are not sufficient for independent train/validation/test evaluation"
+}
