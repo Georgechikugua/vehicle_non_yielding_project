@@ -1,0 +1,109 @@
+{
+  "reference": "sequential decode from source frame zero; no random seeks",
+  "comparisons": 19088,
+  "exact_matches": 19088,
+  "mismatches": 0,
+  "per_video": {
+    "video_001": {
+      "comparisons": 848,
+      "exact_matches": 848,
+      "mismatches": 0
+    },
+    "video_003": {
+      "comparisons": 848,
+      "exact_matches": 848,
+      "mismatches": 0
+    },
+    "video_005": {
+      "comparisons": 1168,
+      "exact_matches": 1168,
+      "mismatches": 0
+    },
+    "video_007": {
+      "comparisons": 656,
+      "exact_matches": 656,
+      "mismatches": 0
+    },
+    "video_009": {
+      "comparisons": 1296,
+      "exact_matches": 1296,
+      "mismatches": 0
+    },
+    "video_011": {
+      "comparisons": 1248,
+      "exact_matches": 1248,
+      "mismatches": 0
+    },
+    "video_013": {
+      "comparisons": 784,
+      "exact_matches": 784,
+      "mismatches": 0
+    },
+    "video_015": {
+      "comparisons": 384,
+      "exact_matches": 384,
+      "mismatches": 0
+    },
+    "video_017": {
+      "comparisons": 944,
+      "exact_matches": 944,
+      "mismatches": 0
+    },
+    "video_019": {
+      "comparisons": 288,
+      "exact_matches": 288,
+      "mismatches": 0
+    },
+    "video_021": {
+      "comparisons": 1152,
+      "exact_matches": 1152,
+      "mismatches": 0
+    },
+    "video_023": {
+      "comparisons": 304,
+      "exact_matches": 304,
+      "mismatches": 0
+    },
+    "video_025": {
+      "comparisons": 704,
+      "exact_matches": 704,
+      "mismatches": 0
+    },
+    "video_027": {
+      "comparisons": 1120,
+      "exact_matches": 1120,
+      "mismatches": 0
+    },
+    "video_029": {
+      "comparisons": 1408,
+      "exact_matches": 1408,
+      "mismatches": 0
+    },
+    "video_031": {
+      "comparisons": 1280,
+      "exact_matches": 1280,
+      "mismatches": 0
+    },
+    "video_033": {
+      "comparisons": 1088,
+      "exact_matches": 1088,
+      "mismatches": 0
+    },
+    "video_035": {
+      "comparisons": 1440,
+      "exact_matches": 1440,
+      "mismatches": 0
+    },
+    "video_037": {
+      "comparisons": 1328,
+      "exact_matches": 1328,
+      "mismatches": 0
+    },
+    "video_039": {
+      "comparisons": 800,
+      "exact_matches": 800,
+      "mismatches": 0
+    }
+  },
+  "mismatch_examples": []
+}

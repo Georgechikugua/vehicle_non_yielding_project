@@ -1,0 +1,224 @@
+{
+  "benchmark": "cross-video",
+  "training": {
+    "events": 777,
+    "classes": {
+      "non_violation": 569,
+      "violation": 208
+    },
+    "events_by_video": {
+      "video_001": 53,
+      "video_005": 73,
+      "video_007": 41,
+      "video_009": 81,
+      "video_011": 78,
+      "video_019": 18,
+      "video_021": 72,
+      "video_023": 19,
+      "video_025": 44,
+      "video_027": 70,
+      "video_029": 88,
+      "video_035": 90,
+      "video_039": 50
+    }
+  },
+  "validation": {
+    "events": 416,
+    "classes": {
+      "violation": 102,
+      "non_violation": 314
+    },
+    "events_by_video": {
+      "video_003": 53,
+      "video_013": 49,
+      "video_015": 24,
+      "video_017": 59,
+      "video_031": 80,
+      "video_033": 68,
+      "video_037": 83
+    }
+  },
+  "source_video_overlap": false,
+  "official_test_used": false,
+  "features_shape": [
+    1193,
+    16,
+    512
+  ],
+  "feature_metadata": {
+    "backbone": "resnet18",
+    "weights": "IMAGENET1K_V1",
+    "frame_count": 16,
+    "image_size": [
+      224,
+      224
+    ],
+    "crop_policy": "official_vr_scene_direction",
+    "normalization": "ImageNet mean/std",
+    "torch": "2.13.0+cu130",
+    "torchvision": "0.28.0+cu130",
+    "decode_policy": "sequential_from_frame_zero"
+  },
+  "source_videos": {
+    "video_001": {
+      "fps": 30.0,
+      "frame_count": 9000,
+      "width": 1200,
+      "height": 1100,
+      "bytes": 539442398,
+      "published_md5": "d0ca2f1f033e4ddb96b3de16c76b3b61"
+    },
+    "video_005": {
+      "fps": 30.0,
+      "frame_count": 9000,
+      "width": 1200,
+      "height": 1100,
+      "bytes": 543066572,
+      "published_md5": "e151410e76f7e25cb5ac1fe9ce9f1247"
+    },
+    "video_007": {
+      "fps": 30.0,
+      "frame_count": 9000,
+      "width": 1200,
+      "height": 1100,
+      "bytes": 465456548,
+      "published_md5": "7d53964dd572d6e745dc2d2a0e9a1737"
+    },
+    "video_009": {
+      "fps": 30.0,
+      "frame_count": 9000,
+      "width": 1200,
+      "height": 1100,
+      "bytes": 448618116,
+      "published_md5": "9c89bb35f0a567849d2ec8588d648363"
+    },
+    "video_011": {
+      "fps": 30.0,
+      "frame_count": 9000,
+      "width": 1200,
+      "height": 1100,
+      "bytes": 571637062,
+      "published_md5": "a17fdb37c3e136ea78c88a4187678809"
+    },
+    "video_019": {
+      "fps": 30.0,
+      "frame_count": 9000,
+      "width": 1200,
+      "height": 1100,
+      "bytes": 226883858,
+      "published_md5": "100d1c7468dc3dc3d24ba1527fb710ff"
+    },
+    "video_021": {
+      "fps": 30.0,
+      "frame_count": 9000,
+      "width": 1200,
+      "height": 1100,
+      "bytes": 350326972,
+      "published_md5": "2855b69f6e41d36b24165d85f13dca89"
+    },
+    "video_023": {
+      "fps": 30.0,
+      "frame_count": 9000,
+      "width": 1200,
+      "height": 1100,
+      "bytes": 255227172,
+      "published_md5": "39b03edd663b830055fbf059766ad18b"
+    },
+    "video_025": {
+      "fps": 30.0,
+      "frame_count": 9000,
+      "width": 1200,
+      "height": 1100,
+      "bytes": 444509834,
+      "published_md5": "d12ee0171e81070a2787bada678a09a2"
+    },
+    "video_027": {
+      "fps": 30.0,
+      "frame_count": 9000,
+      "width": 1200,
+      "height": 1100,
+      "bytes": 443984470,
+      "published_md5": "739f87b2ec9348470ed53eab3b6f3003"
+    },
+    "video_029": {
+      "fps": 30.0,
+      "frame_count": 9000,
+      "width": 1200,
+      "height": 1100,
+      "bytes": 419197056,
+      "published_md5": "749cae1e5ff8d2ce6197b4f41c1fa6c0"
+    },
+    "video_035": {
+      "fps": 30.0,
+      "frame_count": 9000,
+      "width": 1200,
+      "height": 1100,
+      "bytes": 525517398,
+      "published_md5": "a6660978e5e4ff989806fec4637439e9"
+    },
+    "video_039": {
+      "fps": 30.0,
+      "frame_count": 9000,
+      "width": 1200,
+      "height": 1100,
+      "bytes": 528118666,
+      "published_md5": "356372bb4f7b08bca18bb7a8fab0645e"
+    },
+    "video_003": {
+      "fps": 30.0,
+      "frame_count": 9000,
+      "width": 1200,
+      "height": 1100,
+      "bytes": 545397864,
+      "published_md5": "ad306622f25ba625f11451215ac2bd36"
+    },
+    "video_013": {
+      "fps": 30.0,
+      "frame_count": 9000,
+      "width": 1200,
+      "height": 1100,
+      "bytes": 495144500,
+      "published_md5": "830bac3356ed0698d7ff8a80b24db962"
+    },
+    "video_015": {
+      "fps": 30.0,
+      "frame_count": 9000,
+      "width": 1200,
+      "height": 1100,
+      "bytes": 263955140,
+      "published_md5": "120660da0bccd046d60d43ff8d529eed"
+    },
+    "video_017": {
+      "fps": 30.0,
+      "frame_count": 9000,
+      "width": 1200,
+      "height": 1100,
+      "bytes": 414850588,
+      "published_md5": "7b2c4f7096e311004f5f2784cf75a8bc"
+    },
+    "video_031": {
+      "fps": 30.0,
+      "frame_count": 9000,
+      "width": 1200,
+      "height": 1100,
+      "bytes": 541555030,
+      "published_md5": "cd3142b8e7eec1dc82f735b3cbfb9e59"
+    },
+    "video_033": {
+      "fps": 30.0,
+      "frame_count": 9000,
+      "width": 1200,
+      "height": 1100,
+      "bytes": 453755876,
+      "published_md5": "f26575138abb0c52af28462f9617e9a8"
+    },
+    "video_037": {
+      "fps": 30.0,
+      "frame_count": 9000,
+      "width": 1200,
+      "height": 1100,
+      "bytes": 641530730,
+      "published_md5": "3fc85456141441a77db252b3fcf82569"
+    }
+  }
+}

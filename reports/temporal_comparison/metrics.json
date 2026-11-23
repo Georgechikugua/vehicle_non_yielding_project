@@ -1,0 +1,1277 @@
+{
+  "mean_pool": {
+    "checkpoint_sha256": "d2461b918d4c3d0e821d605708a27ae8d4316f057078e9f1aa7b88fe6faf7413",
+    "model": "mean_pool",
+    "evaluation_level": "clip classification",
+    "scope": "validation from the grouped official cross-video training pool",
+    "backbone_frozen": true,
+    "official_test_evaluated": false,
+    "trainable_parameters": 1026,
+    "selected_epoch": 76,
+    "checkpoint_selection": [
+      "highest validation AP",
+      "highest validation F1",
+      "lowest validation loss"
+    ],
+    "config": {
+      "threshold": 0.5,
+      "recall_target": 0.7745098039215687,
+      "class_weighting": "inverse_frequency",
+      "gru_hidden_size": 64,
+      "transformer_embed_dim": 96,
+      "transformer_heads": 4,
+      "transformer_mlp_dim": 192,
+      "dropout": 0.1,
+      "benchmark": "cross-video",
+      "train_videos": [
+        "video_001",
+        "video_005",
+        "video_007",
+        "video_009",
+        "video_011",
+        "video_019",
+        "video_021",
+        "video_023",
+        "video_025",
+        "video_027",
+        "video_029",
+        "video_035",
+        "video_039"
+      ],
+      "validation_videos": [
+        "video_003",
+        "video_013",
+        "video_015",
+        "video_017",
+        "video_031",
+        "video_033",
+        "video_037"
+      ],
+      "decode_policy": "sequential_from_frame_zero",
+      "frame_count": 16,
+      "crop_policy": "official_vr_scene_direction",
+      "image_size": [
+        224,
+        224
+      ],
+      "feature_batch_size": 64,
+      "seed": 42,
+      "epochs": 80,
+      "batch_size": 64,
+      "learning_rate": 0.001,
+      "weight_decay": 0.01
+    },
+    "feature_metadata": {
+      "backbone": "resnet18",
+      "weights": "IMAGENET1K_V1",
+      "frame_count": 16,
+      "image_size": [
+        224,
+        224
+      ],
+      "crop_policy": "official_vr_scene_direction",
+      "normalization": "ImageNet mean/std",
+      "torch": "2.13.0+cu130",
+      "torchvision": "0.28.0+cu130",
+      "decode_policy": "sequential_from_frame_zero"
+    },
+    "input_sha256": {
+      "train_manifest": "2576fffcb9d7a84ee6672c4e675cff1926487bbc6a441b61cdd1998127dd1a37",
+      "validation_manifest": "76fd3d89fe5bfab6fef917e0e0504e0d53de2190746bfa0aa5e3faba32aca392",
+      "feature_cache": "27994f86b8b713493a43dbb3fd7a27bbe4268cfbb03d486af69d28b9882afd2d"
+    },
+    "training_data": {
+      "events": 777,
+      "videos": [
+        "video_001",
+        "video_005",
+        "video_007",
+        "video_009",
+        "video_011",
+        "video_019",
+        "video_021",
+        "video_023",
+        "video_025",
+        "video_027",
+        "video_029",
+        "video_035",
+        "video_039"
+      ],
+      "classes": {
+        "non_violation": 569,
+        "violation": 208
+      }
+    },
+    "validation_data": {
+      "events": 416,
+      "videos": [
+        "video_003",
+        "video_013",
+        "video_015",
+        "video_017",
+        "video_031",
+        "video_033",
+        "video_037"
+      ],
+      "classes": {
+        "violation": 102,
+        "non_violation": 314
+      }
+    },
+    "class_weights": [
+      1.8677884615384615,
+      0.6827768014059754
+    ],
+    "validation_metrics": {
+      "accuracy": 0.6153846153846154,
+      "violation_precision": 0.3605769230769231,
+      "violation_recall": 0.7352941176470589,
+      "violation_f1": 0.4838709677419355,
+      "average_precision": 0.4820970087726308,
+      "pr_auc_trapezoidal": 0.4782331843727981,
+      "violation_prevalence": 0.24519230769230768,
+      "threshold": 0.5,
+      "confusion_matrix_label_order": [
+        "non_violation",
+        "violation"
+      ],
+      "confusion_matrix": [
+        [
+          181,
+          133
+        ],
+        [
+          27,
+          75
+        ]
+      ]
+    },
+    "always_non_violation_validation": {
+      "accuracy": 0.7548076923076923,
+      "violation_precision": 0.0,
+      "violation_recall": 0.0,
+      "violation_f1": 0.0,
+      "average_precision": 0.24519230769230768,
+      "pr_auc_trapezoidal": 0.6225961538461539,
+      "violation_prevalence": 0.24519230769230768,
+      "threshold": 0.5,
+      "confusion_matrix_label_order": [
+        "non_violation",
+        "violation"
+      ],
+      "confusion_matrix": [
+        [
+          314,
+          0
+        ],
+        [
+          102,
+          0
+        ]
+      ]
+    },
+    "always_violation_validation": {
+      "accuracy": 0.24519230769230768,
+      "violation_precision": 0.24519230769230768,
+      "violation_recall": 1.0,
+      "violation_f1": 0.3938223938223938,
+      "average_precision": 0.24519230769230768,
+      "pr_auc_trapezoidal": 0.6225961538461539,
+      "violation_prevalence": 0.24519230769230768,
+      "threshold": 0.5,
+      "confusion_matrix_label_order": [
+        "non_violation",
+        "violation"
+      ],
+      "confusion_matrix": [
+        [
+          0,
+          314
+        ],
+        [
+          0,
+          102
+        ]
+      ]
+    },
+    "beats_both_constants_at_fixed_threshold": false,
+    "validation_threshold_diagnostics": {
+      "scope": "exploratory validation diagnostics",
+      "minimum_recall": 0.7745098039215687,
+      "at_minimum_recall": {
+        "threshold": 0.42453673481941223,
+        "precision": 0.34782608695652173,
+        "recall": 0.7843137254901961,
+        "f1": 0.4819277108433735,
+        "accuracy": 0.5865384615384616,
+        "tp": 80,
+        "fp": 150
+      },
+      "best_f1_above_always_non_violation_accuracy": {
+        "threshold": 0.8960432410240173,
+        "precision": 0.53125,
+        "recall": 0.3333333333333333,
+        "f1": 0.40963855421686746,
+        "accuracy": 0.7644230769230769,
+        "tp": 34,
+        "fp": 30
+      },
+      "any_threshold_beats_both_constants": true
+    },
+    "per_video_validation": [
+      {
+        "video_id": "video_003",
+        "events": 53,
+        "violations": 8,
+        "metrics": {
+          "accuracy": 0.6415094339622641,
+          "violation_precision": 0.17647058823529413,
+          "violation_recall": 0.375,
+          "violation_f1": 0.24,
+          "average_precision": 0.17864013468327034,
+          "pr_auc_trapezoidal": 0.1476609254808804,
+          "violation_prevalence": 0.1509433962264151,
+          "threshold": 0.5,
+          "confusion_matrix_label_order": [
+            "non_violation",
+            "violation"
+          ],
+          "confusion_matrix": [
+            [
+              31,
+              14
+            ],
+            [
+              5,
+              3
+            ]
+          ]
+        }
+      },
+      {
+        "video_id": "video_013",
+        "events": 49,
+        "violations": 17,
+        "metrics": {
+          "accuracy": 0.46938775510204084,
+          "violation_precision": 0.3783783783783784,
+          "violation_recall": 0.8235294117647058,
+          "violation_f1": 0.5185185185185185,
+          "average_precision": 0.5769791250316558,
+          "pr_auc_trapezoidal": 0.5584867378854309,
+          "violation_prevalence": 0.3469387755102041,
+          "threshold": 0.5,
+          "confusion_matrix_label_order": [
+            "non_violation",
+            "violation"
+          ],
+          "confusion_matrix": [
+            [
+              9,
+              23
+            ],
+            [
+              3,
+              14
+            ]
+          ]
+        }
+      },
+      {
+        "video_id": "video_015",
+        "events": 24,
+        "violations": 1,
+        "metrics": {
+          "accuracy": 0.9166666666666666,
+          "violation_precision": 0.3333333333333333,
+          "violation_recall": 1.0,
+          "violation_f1": 0.5,
+          "average_precision": 0.5,
+          "pr_auc_trapezoidal": 0.25,
+          "violation_prevalence": 0.041666666666666664,
+          "threshold": 0.5,
+          "confusion_matrix_label_order": [
+            "non_violation",
+            "violation"
+          ],
+          "confusion_matrix": [
+            [
+              21,
+              2
+            ],
+            [
+              0,
+              1
+            ]
+          ]
+        }
+      },
+      {
+        "video_id": "video_017",
+        "events": 59,
+        "violations": 14,
+        "metrics": {
+          "accuracy": 0.8813559322033898,
+          "violation_precision": 0.8181818181818182,
+          "violation_recall": 0.6428571428571429,
+          "violation_f1": 0.72,
+          "average_precision": 0.7267789312694775,
+          "pr_auc_trapezoidal": 0.7137087248916647,
+          "violation_prevalence": 0.23728813559322035,
+          "threshold": 0.5,
+          "confusion_matrix_label_order": [
+            "non_violation",
+            "violation"
+          ],
+          "confusion_matrix": [
+            [
+              43,
+              2
+            ],
+            [
+              5,
+              9
+            ]
+          ]
+        }
+      },
+      {
+        "video_id": "video_031",
+        "events": 80,
+        "violations": 20,
+        "metrics": {
+          "accuracy": 0.725,
+          "violation_precision": 0.4666666666666667,
+          "violation_recall": 0.7,
+          "violation_f1": 0.56,
+          "average_precision": 0.6756286403004269,
+          "pr_auc_trapezoidal": 0.6693513139779217,
+          "violation_prevalence": 0.25,
+          "threshold": 0.5,
+          "confusion_matrix_label_order": [
+            "non_violation",
+            "violation"
+          ],
+          "confusion_matrix": [
+            [
+              44,
+              16
+            ],
+            [
+              6,
+              14
+            ]
+          ]
+        }
+      },
+      {
+        "video_id": "video_033",
+        "events": 68,
+        "violations": 14,
+        "metrics": {
+          "accuracy": 0.39705882352941174,
+          "violation_precision": 0.2,
+          "violation_recall": 0.6428571428571429,
+          "violation_f1": 0.3050847457627119,
+          "average_precision": 0.5067678857089911,
+          "pr_auc_trapezoidal": 0.49333364037452,
+          "violation_prevalence": 0.20588235294117646,
+          "threshold": 0.5,
+          "confusion_matrix_label_order": [
+            "non_violation",
+            "violation"
+          ],
+          "confusion_matrix": [
+            [
+              18,
+              36
+            ],
+            [
+              5,
+              9
+            ]
+          ]
+        }
+      },
+      {
+        "video_id": "video_037",
+        "events": 83,
+        "violations": 28,
+        "metrics": {
+          "accuracy": 0.4819277108433735,
+          "violation_precision": 0.38461538461538464,
+          "violation_recall": 0.8928571428571429,
+          "violation_f1": 0.5376344086021505,
+          "average_precision": 0.5529895039561623,
+          "pr_auc_trapezoidal": 0.5420856872306445,
+          "violation_prevalence": 0.3373493975903614,
+          "threshold": 0.5,
+          "confusion_matrix_label_order": [
+            "non_violation",
+            "violation"
+          ],
+          "confusion_matrix": [
+            [
+              15,
+              40
+            ],
+            [
+              3,
+              25
+            ]
+          ]
+        }
+      }
+    ]
+  },
+  "gru": {
+    "checkpoint_sha256": "234622882c866b8afec82c5de735b6ef9f5e19165093b8391476ad6696725dc7",
+    "model": "gru",
+    "evaluation_level": "clip classification",
+    "scope": "validation from the grouped official cross-video training pool",
+    "backbone_frozen": true,
+    "official_test_evaluated": false,
+    "trainable_parameters": 111106,
+    "selected_epoch": 28,
+    "checkpoint_selection": [
+      "highest validation AP",
+      "highest validation F1",
+      "lowest validation loss"
+    ],
+    "config": {
+      "threshold": 0.5,
+      "recall_target": 0.7745098039215687,
+      "class_weighting": "inverse_frequency",
+      "gru_hidden_size": 64,
+      "transformer_embed_dim": 96,
+      "transformer_heads": 4,
+      "transformer_mlp_dim": 192,
+      "dropout": 0.1,
+      "benchmark": "cross-video",
+      "train_videos": [
+        "video_001",
+        "video_005",
+        "video_007",
+        "video_009",
+        "video_011",
+        "video_019",
+        "video_021",
+        "video_023",
+        "video_025",
+        "video_027",
+        "video_029",
+        "video_035",
+        "video_039"
+      ],
+      "validation_videos": [
+        "video_003",
+        "video_013",
+        "video_015",
+        "video_017",
+        "video_031",
+        "video_033",
+        "video_037"
+      ],
+      "decode_policy": "sequential_from_frame_zero",
+      "frame_count": 16,
+      "crop_policy": "official_vr_scene_direction",
+      "image_size": [
+        224,
+        224
+      ],
+      "feature_batch_size": 64,
+      "seed": 42,
+      "epochs": 80,
+      "batch_size": 64,
+      "learning_rate": 0.001,
+      "weight_decay": 0.01
+    },
+    "feature_metadata": {
+      "backbone": "resnet18",
+      "weights": "IMAGENET1K_V1",
+      "frame_count": 16,
+      "image_size": [
+        224,
+        224
+      ],
+      "crop_policy": "official_vr_scene_direction",
+      "normalization": "ImageNet mean/std",
+      "torch": "2.13.0+cu130",
+      "torchvision": "0.28.0+cu130",
+      "decode_policy": "sequential_from_frame_zero"
+    },
+    "input_sha256": {
+      "train_manifest": "2576fffcb9d7a84ee6672c4e675cff1926487bbc6a441b61cdd1998127dd1a37",
+      "validation_manifest": "76fd3d89fe5bfab6fef917e0e0504e0d53de2190746bfa0aa5e3faba32aca392",
+      "feature_cache": "27994f86b8b713493a43dbb3fd7a27bbe4268cfbb03d486af69d28b9882afd2d"
+    },
+    "training_data": {
+      "events": 777,
+      "videos": [
+        "video_001",
+        "video_005",
+        "video_007",
+        "video_009",
+        "video_011",
+        "video_019",
+        "video_021",
+        "video_023",
+        "video_025",
+        "video_027",
+        "video_029",
+        "video_035",
+        "video_039"
+      ],
+      "classes": {
+        "non_violation": 569,
+        "violation": 208
+      }
+    },
+    "validation_data": {
+      "events": 416,
+      "videos": [
+        "video_003",
+        "video_013",
+        "video_015",
+        "video_017",
+        "video_031",
+        "video_033",
+        "video_037"
+      ],
+      "classes": {
+        "violation": 102,
+        "non_violation": 314
+      }
+    },
+    "class_weights": [
+      1.8677884615384615,
+      0.6827768014059754
+    ],
+    "validation_metrics": {
+      "accuracy": 0.7067307692307693,
+      "violation_precision": 0.4315068493150685,
+      "violation_recall": 0.6176470588235294,
+      "violation_f1": 0.5080645161290323,
+      "average_precision": 0.5383113477396817,
+      "pr_auc_trapezoidal": 0.5357269480606381,
+      "violation_prevalence": 0.24519230769230768,
+      "threshold": 0.5,
+      "confusion_matrix_label_order": [
+        "non_violation",
+        "violation"
+      ],
+      "confusion_matrix": [
+        [
+          231,
+          83
+        ],
+        [
+          39,
+          63
+        ]
+      ]
+    },
+    "always_non_violation_validation": {
+      "accuracy": 0.7548076923076923,
+      "violation_precision": 0.0,
+      "violation_recall": 0.0,
+      "violation_f1": 0.0,
+      "average_precision": 0.24519230769230768,
+      "pr_auc_trapezoidal": 0.6225961538461539,
+      "violation_prevalence": 0.24519230769230768,
+      "threshold": 0.5,
+      "confusion_matrix_label_order": [
+        "non_violation",
+        "violation"
+      ],
+      "confusion_matrix": [
+        [
+          314,
+          0
+        ],
+        [
+          102,
+          0
+        ]
+      ]
+    },
+    "always_violation_validation": {
+      "accuracy": 0.24519230769230768,
+      "violation_precision": 0.24519230769230768,
+      "violation_recall": 1.0,
+      "violation_f1": 0.3938223938223938,
+      "average_precision": 0.24519230769230768,
+      "pr_auc_trapezoidal": 0.6225961538461539,
+      "violation_prevalence": 0.24519230769230768,
+      "threshold": 0.5,
+      "confusion_matrix_label_order": [
+        "non_violation",
+        "violation"
+      ],
+      "confusion_matrix": [
+        [
+          0,
+          314
+        ],
+        [
+          0,
+          102
+        ]
+      ]
+    },
+    "beats_both_constants_at_fixed_threshold": false,
+    "validation_threshold_diagnostics": {
+      "scope": "exploratory validation diagnostics",
+      "minimum_recall": 0.7745098039215687,
+      "at_minimum_recall": {
+        "threshold": 0.06175672635436058,
+        "precision": 0.36574074074074076,
+        "recall": 0.7745098039215687,
+        "f1": 0.4968553459119497,
+        "accuracy": 0.6153846153846154,
+        "tp": 79,
+        "fp": 137
+      },
+      "best_f1_above_always_non_violation_accuracy": {
+        "threshold": 0.9126381278038025,
+        "precision": 0.5164835164835165,
+        "recall": 0.46078431372549017,
+        "f1": 0.48704663212435234,
+        "accuracy": 0.7620192307692307,
+        "tp": 47,
+        "fp": 44
+      },
+      "any_threshold_beats_both_constants": true
+    },
+    "per_video_validation": [
+      {
+        "video_id": "video_003",
+        "events": 53,
+        "violations": 8,
+        "metrics": {
+          "accuracy": 0.7358490566037735,
+          "violation_precision": 0.125,
+          "violation_recall": 0.125,
+          "violation_f1": 0.125,
+          "average_precision": 0.21095231308079604,
+          "pr_auc_trapezoidal": 0.18113976657900807,
+          "violation_prevalence": 0.1509433962264151,
+          "threshold": 0.5,
+          "confusion_matrix_label_order": [
+            "non_violation",
+            "violation"
+          ],
+          "confusion_matrix": [
+            [
+              38,
+              7
+            ],
+            [
+              7,
+              1
+            ]
+          ]
+        }
+      },
+      {
+        "video_id": "video_013",
+        "events": 49,
+        "violations": 17,
+        "metrics": {
+          "accuracy": 0.5510204081632653,
+          "violation_precision": 0.42424242424242425,
+          "violation_recall": 0.8235294117647058,
+          "violation_f1": 0.56,
+          "average_precision": 0.6728667578510801,
+          "pr_auc_trapezoidal": 0.6652632986336411,
+          "violation_prevalence": 0.3469387755102041,
+          "threshold": 0.5,
+          "confusion_matrix_label_order": [
+            "non_violation",
+            "violation"
+          ],
+          "confusion_matrix": [
+            [
+              13,
+              19
+            ],
+            [
+              3,
+              14
+            ]
+          ]
+        }
+      },
+      {
+        "video_id": "video_015",
+        "events": 24,
+        "violations": 1,
+        "metrics": {
+          "accuracy": 0.9583333333333334,
+          "violation_precision": 0.0,
+          "violation_recall": 0.0,
+          "violation_f1": 0.0,
+          "average_precision": 0.3333333333333333,
+          "pr_auc_trapezoidal": 0.16666666666666666,
+          "violation_prevalence": 0.041666666666666664,
+          "threshold": 0.5,
+          "confusion_matrix_label_order": [
+            "non_violation",
+            "violation"
+          ],
+          "confusion_matrix": [
+            [
+              23,
+              0
+            ],
+            [
+              1,
+              0
+            ]
+          ]
+        }
+      },
+      {
+        "video_id": "video_017",
+        "events": 59,
+        "violations": 14,
+        "metrics": {
+          "accuracy": 0.864406779661017,
+          "violation_precision": 0.75,
+          "violation_recall": 0.6428571428571429,
+          "violation_f1": 0.6923076923076923,
+          "average_precision": 0.7721939614476898,
+          "pr_auc_trapezoidal": 0.7678626357037855,
+          "violation_prevalence": 0.23728813559322035,
+          "threshold": 0.5,
+          "confusion_matrix_label_order": [
+            "non_violation",
+            "violation"
+          ],
+          "confusion_matrix": [
+            [
+              42,
+              3
+            ],
+            [
+              5,
+              9
+            ]
+          ]
+        }
+      },
+      {
+        "video_id": "video_031",
+        "events": 80,
+        "violations": 20,
+        "metrics": {
+          "accuracy": 0.7875,
+          "violation_precision": 0.5882352941176471,
+          "violation_recall": 0.5,
+          "violation_f1": 0.5405405405405406,
+          "average_precision": 0.6255529352505781,
+          "pr_auc_trapezoidal": 0.6137983183511332,
+          "violation_prevalence": 0.25,
+          "threshold": 0.5,
+          "confusion_matrix_label_order": [
+            "non_violation",
+            "violation"
+          ],
+          "confusion_matrix": [
+            [
+              53,
+              7
+            ],
+            [
+              10,
+              10
+            ]
+          ]
+        }
+      },
+      {
+        "video_id": "video_033",
+        "events": 68,
+        "violations": 14,
+        "metrics": {
+          "accuracy": 0.6617647058823529,
+          "violation_precision": 0.30434782608695654,
+          "violation_recall": 0.5,
+          "violation_f1": 0.3783783783783784,
+          "average_precision": 0.36031216691418555,
+          "pr_auc_trapezoidal": 0.3403673967509484,
+          "violation_prevalence": 0.20588235294117646,
+          "threshold": 0.5,
+          "confusion_matrix_label_order": [
+            "non_violation",
+            "violation"
+          ],
+          "confusion_matrix": [
+            [
+              38,
+              16
+            ],
+            [
+              7,
+              7
+            ]
+          ]
+        }
+      },
+      {
+        "video_id": "video_037",
+        "events": 83,
+        "violations": 28,
+        "metrics": {
+          "accuracy": 0.5542168674698795,
+          "violation_precision": 0.41509433962264153,
+          "violation_recall": 0.7857142857142857,
+          "violation_f1": 0.5432098765432098,
+          "average_precision": 0.5964419017548028,
+          "pr_auc_trapezoidal": 0.5841234292933926,
+          "violation_prevalence": 0.3373493975903614,
+          "threshold": 0.5,
+          "confusion_matrix_label_order": [
+            "non_violation",
+            "violation"
+          ],
+          "confusion_matrix": [
+            [
+              24,
+              31
+            ],
+            [
+              6,
+              22
+            ]
+          ]
+        }
+      }
+    ]
+  },
+  "transformer": {
+    "checkpoint_sha256": "2a920abd72468b5b015577bcd038dc1fe85a55327b895b79c47d49ba6edd25d8",
+    "model": "transformer",
+    "evaluation_level": "clip classification",
+    "scope": "validation from the grouped official cross-video training pool",
+    "backbone_frozen": true,
+    "official_test_evaluated": false,
+    "trainable_parameters": 125762,
+    "selected_epoch": 8,
+    "checkpoint_selection": [
+      "highest validation AP",
+      "highest validation F1",
+      "lowest validation loss"
+    ],
+    "config": {
+      "threshold": 0.5,
+      "recall_target": 0.7745098039215687,
+      "class_weighting": "inverse_frequency",
+      "gru_hidden_size": 64,
+      "transformer_embed_dim": 96,
+      "transformer_heads": 4,
+      "transformer_mlp_dim": 192,
+      "dropout": 0.1,
+      "benchmark": "cross-video",
+      "train_videos": [
+        "video_001",
+        "video_005",
+        "video_007",
+        "video_009",
+        "video_011",
+        "video_019",
+        "video_021",
+        "video_023",
+        "video_025",
+        "video_027",
+        "video_029",
+        "video_035",
+        "video_039"
+      ],
+      "validation_videos": [
+        "video_003",
+        "video_013",
+        "video_015",
+        "video_017",
+        "video_031",
+        "video_033",
+        "video_037"
+      ],
+      "decode_policy": "sequential_from_frame_zero",
+      "frame_count": 16,
+      "crop_policy": "official_vr_scene_direction",
+      "image_size": [
+        224,
+        224
+      ],
+      "feature_batch_size": 64,
+      "seed": 42,
+      "epochs": 80,
+      "batch_size": 64,
+      "learning_rate": 0.001,
+      "weight_decay": 0.01
+    },
+    "feature_metadata": {
+      "backbone": "resnet18",
+      "weights": "IMAGENET1K_V1",
+      "frame_count": 16,
+      "image_size": [
+        224,
+        224
+      ],
+      "crop_policy": "official_vr_scene_direction",
+      "normalization": "ImageNet mean/std",
+      "torch": "2.13.0+cu130",
+      "torchvision": "0.28.0+cu130",
+      "decode_policy": "sequential_from_frame_zero"
+    },
+    "input_sha256": {
+      "train_manifest": "2576fffcb9d7a84ee6672c4e675cff1926487bbc6a441b61cdd1998127dd1a37",
+      "validation_manifest": "76fd3d89fe5bfab6fef917e0e0504e0d53de2190746bfa0aa5e3faba32aca392",
+      "feature_cache": "27994f86b8b713493a43dbb3fd7a27bbe4268cfbb03d486af69d28b9882afd2d"
+    },
+    "training_data": {
+      "events": 777,
+      "videos": [
+        "video_001",
+        "video_005",
+        "video_007",
+        "video_009",
+        "video_011",
+        "video_019",
+        "video_021",
+        "video_023",
+        "video_025",
+        "video_027",
+        "video_029",
+        "video_035",
+        "video_039"
+      ],
+      "classes": {
+        "non_violation": 569,
+        "violation": 208
+      }
+    },
+    "validation_data": {
+      "events": 416,
+      "videos": [
+        "video_003",
+        "video_013",
+        "video_015",
+        "video_017",
+        "video_031",
+        "video_033",
+        "video_037"
+      ],
+      "classes": {
+        "violation": 102,
+        "non_violation": 314
+      }
+    },
+    "class_weights": [
+      1.8677884615384615,
+      0.6827768014059754
+    ],
+    "validation_metrics": {
+      "accuracy": 0.6370192307692307,
+      "violation_precision": 0.38497652582159625,
+      "violation_recall": 0.803921568627451,
+      "violation_f1": 0.5206349206349207,
+      "average_precision": 0.47155467569629805,
+      "pr_auc_trapezoidal": 0.4637859099041124,
+      "violation_prevalence": 0.24519230769230768,
+      "threshold": 0.5,
+      "confusion_matrix_label_order": [
+        "non_violation",
+        "violation"
+      ],
+      "confusion_matrix": [
+        [
+          183,
+          131
+        ],
+        [
+          20,
+          82
+        ]
+      ]
+    },
+    "always_non_violation_validation": {
+      "accuracy": 0.7548076923076923,
+      "violation_precision": 0.0,
+      "violation_recall": 0.0,
+      "violation_f1": 0.0,
+      "average_precision": 0.24519230769230768,
+      "pr_auc_trapezoidal": 0.6225961538461539,
+      "violation_prevalence": 0.24519230769230768,
+      "threshold": 0.5,
+      "confusion_matrix_label_order": [
+        "non_violation",
+        "violation"
+      ],
+      "confusion_matrix": [
+        [
+          314,
+          0
+        ],
+        [
+          102,
+          0
+        ]
+      ]
+    },
+    "always_violation_validation": {
+      "accuracy": 0.24519230769230768,
+      "violation_precision": 0.24519230769230768,
+      "violation_recall": 1.0,
+      "violation_f1": 0.3938223938223938,
+      "average_precision": 0.24519230769230768,
+      "pr_auc_trapezoidal": 0.6225961538461539,
+      "violation_prevalence": 0.24519230769230768,
+      "threshold": 0.5,
+      "confusion_matrix_label_order": [
+        "non_violation",
+        "violation"
+      ],
+      "confusion_matrix": [
+        [
+          0,
+          314
+        ],
+        [
+          0,
+          102
+        ]
+      ]
+    },
+    "beats_both_constants_at_fixed_threshold": false,
+    "validation_threshold_diagnostics": {
+      "scope": "exploratory validation diagnostics",
+      "minimum_recall": 0.7745098039215687,
+      "at_minimum_recall": {
+        "threshold": 0.5662643909454346,
+        "precision": 0.395,
+        "recall": 0.7745098039215687,
+        "f1": 0.5231788079470199,
+        "accuracy": 0.6538461538461539,
+        "tp": 79,
+        "fp": 121
+      },
+      "best_f1_above_always_non_violation_accuracy": {
+        "threshold": 0.8586524724960327,
+        "precision": 0.5057471264367817,
+        "recall": 0.43137254901960786,
+        "f1": 0.4656084656084656,
+        "accuracy": 0.7572115384615384,
+        "tp": 44,
+        "fp": 43
+      },
+      "any_threshold_beats_both_constants": true
+    },
+    "per_video_validation": [
+      {
+        "video_id": "video_003",
+        "events": 53,
+        "violations": 8,
+        "metrics": {
+          "accuracy": 0.5849056603773585,
+          "violation_precision": 0.15,
+          "violation_recall": 0.375,
+          "violation_f1": 0.21428571428571427,
+          "average_precision": 0.1525672866974494,
+          "pr_auc_trapezoidal": 0.12604485458596515,
+          "violation_prevalence": 0.1509433962264151,
+          "threshold": 0.5,
+          "confusion_matrix_label_order": [
+            "non_violation",
+            "violation"
+          ],
+          "confusion_matrix": [
+            [
+              28,
+              17
+            ],
+            [
+              5,
+              3
+            ]
+          ]
+        }
+      },
+      {
+        "video_id": "video_013",
+        "events": 49,
+        "violations": 17,
+        "metrics": {
+          "accuracy": 0.4897959183673469,
+          "violation_precision": 0.4,
+          "violation_recall": 0.9411764705882353,
+          "violation_f1": 0.5614035087719298,
+          "average_precision": 0.6341667985016191,
+          "pr_auc_trapezoidal": 0.6255758033895122,
+          "violation_prevalence": 0.3469387755102041,
+          "threshold": 0.5,
+          "confusion_matrix_label_order": [
+            "non_violation",
+            "violation"
+          ],
+          "confusion_matrix": [
+            [
+              8,
+              24
+            ],
+            [
+              1,
+              16
+            ]
+          ]
+        }
+      },
+      {
+        "video_id": "video_015",
+        "events": 24,
+        "violations": 1,
+        "metrics": {
+          "accuracy": 0.9166666666666666,
+          "violation_precision": 0.0,
+          "violation_recall": 0.0,
+          "violation_f1": 0.0,
+          "average_precision": 0.3333333333333333,
+          "pr_auc_trapezoidal": 0.16666666666666666,
+          "violation_prevalence": 0.041666666666666664,
+          "threshold": 0.5,
+          "confusion_matrix_label_order": [
+            "non_violation",
+            "violation"
+          ],
+          "confusion_matrix": [
+            [
+              22,
+              1
+            ],
+            [
+              1,
+              0
+            ]
+          ]
+        }
+      },
+      {
+        "video_id": "video_017",
+        "events": 59,
+        "violations": 14,
+        "metrics": {
+          "accuracy": 0.9152542372881356,
+          "violation_precision": 0.8,
+          "violation_recall": 0.8571428571428571,
+          "violation_f1": 0.8275862068965517,
+          "average_precision": 0.8283318289897237,
+          "pr_auc_trapezoidal": 0.8200407909054525,
+          "violation_prevalence": 0.23728813559322035,
+          "threshold": 0.5,
+          "confusion_matrix_label_order": [
+            "non_violation",
+            "violation"
+          ],
+          "confusion_matrix": [
+            [
+              42,
+              3
+            ],
+            [
+              2,
+              12
+            ]
+          ]
+        }
+      },
+      {
+        "video_id": "video_031",
+        "events": 80,
+        "violations": 20,
+        "metrics": {
+          "accuracy": 0.7375,
+          "violation_precision": 0.4838709677419355,
+          "violation_recall": 0.75,
+          "violation_f1": 0.5882352941176471,
+          "average_precision": 0.71870917165272,
+          "pr_auc_trapezoidal": 0.7135439199674605,
+          "violation_prevalence": 0.25,
+          "threshold": 0.5,
+          "confusion_matrix_label_order": [
+            "non_violation",
+            "violation"
+          ],
+          "confusion_matrix": [
+            [
+              44,
+              16
+            ],
+            [
+              5,
+              15
+            ]
+          ]
+        }
+      },
+      {
+        "video_id": "video_033",
+        "events": 68,
+        "violations": 14,
+        "metrics": {
+          "accuracy": 0.5735294117647058,
+          "violation_precision": 0.2857142857142857,
+          "violation_recall": 0.7142857142857143,
+          "violation_f1": 0.40816326530612246,
+          "average_precision": 0.4391811591650766,
+          "pr_auc_trapezoidal": 0.4280887927322491,
+          "violation_prevalence": 0.20588235294117646,
+          "threshold": 0.5,
+          "confusion_matrix_label_order": [
+            "non_violation",
+            "violation"
+          ],
+          "confusion_matrix": [
+            [
+              29,
+              25
+            ],
+            [
+              4,
+              10
+            ]
+          ]
+        }
+      },
+      {
+        "video_id": "video_037",
+        "events": 83,
+        "violations": 28,
+        "metrics": {
+          "accuracy": 0.43373493975903615,
+          "violation_precision": 0.36619718309859156,
+          "violation_recall": 0.9285714285714286,
+          "violation_f1": 0.5252525252525253,
+          "average_precision": 0.46371784324964505,
+          "pr_auc_trapezoidal": 0.4449401296790262,
+          "violation_prevalence": 0.3373493975903614,
+          "threshold": 0.5,
+          "confusion_matrix_label_order": [
+            "non_violation",
+            "violation"
+          ],
+          "confusion_matrix": [
+            [
+              10,
+              45
+            ],
+            [
+              2,
+              26
+            ]
+          ]
+        }
+      }
+    ]
+  }
+}

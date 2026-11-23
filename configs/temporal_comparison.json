@@ -1,0 +1,28 @@
+{
+  "benchmark": "cross-video",
+  "train_videos": [
+    "video_001", "video_005", "video_007", "video_009", "video_011", "video_019", "video_021",
+    "video_023", "video_025", "video_027", "video_029", "video_035", "video_039"
+  ],
+  "validation_videos": [
+    "video_003", "video_013", "video_015", "video_017", "video_031", "video_033", "video_037"
+  ],
+  "decode_policy": "sequential_from_frame_zero",
+  "frame_count": 16,
+  "crop_policy": "official_vr_scene_direction",
+  "image_size": [224, 224],
+  "feature_batch_size": 64,
+  "seed": 42,
+  "epochs": 80,
+  "batch_size": 64,
+  "learning_rate": 0.001,
+  "weight_decay": 0.01,
+  "threshold": 0.5,
+  "recall_target": 0.7745098039215687,
+  "class_weighting": "inverse_frequency",
+  "gru_hidden_size": 64,
+  "transformer_embed_dim": 96,
+  "transformer_heads": 4,
+  "transformer_mlp_dim": 192,
+  "dropout": 0.1
+}

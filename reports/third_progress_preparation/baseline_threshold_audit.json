@@ -1,0 +1,54 @@
+{
+  "prediction_source": "reports/validation_expansion_sequential/expanded_predictions.csv",
+  "events": 416,
+  "violations": 102,
+  "fixed_threshold_metrics": {
+    "accuracy": 0.5889423076923077,
+    "violation_precision": 0.34801762114537443,
+    "violation_recall": 0.7745098039215687,
+    "violation_f1": 0.48024316109422494,
+    "average_precision": 0.44640212257484646,
+    "pr_auc_trapezoidal": 0.4432805242421952,
+    "violation_prevalence": 0.24519230769230768,
+    "threshold": 0.5,
+    "confusion_matrix_label_order": [
+      "non_violation",
+      "violation"
+    ],
+    "confusion_matrix": [
+      [
+        166,
+        148
+      ],
+      [
+        23,
+        79
+      ]
+    ]
+  },
+  "always_non_violation_accuracy": 0.7548076923076923,
+  "always_violation_f1": 0.3938223938223938,
+  "threshold_diagnostics": {
+    "scope": "exploratory validation diagnostics",
+    "minimum_recall": 0.7745098039215687,
+    "at_minimum_recall": {
+      "threshold": 0.5052905678749084,
+      "precision": 0.3511111111111111,
+      "recall": 0.7745098039215687,
+      "f1": 0.4831804281345566,
+      "accuracy": 0.59375,
+      "tp": 79,
+      "fp": 146
+    },
+    "best_f1_above_always_non_violation_accuracy": {
+      "threshold": 0.8415486812591553,
+      "precision": 0.5245901639344263,
+      "recall": 0.3137254901960784,
+      "f1": 0.39263803680981596,
+      "accuracy": 0.7620192307692307,
+      "tp": 32,
+      "fp": 29
+    },
+    "any_threshold_beats_both_constants": false
+  }
+}
