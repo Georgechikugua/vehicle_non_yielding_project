@@ -46,3 +46,9 @@ Thumbs.db
 Desktop.ini
 .DS_Store
 ~$*
+
+# Final-submission media that contain Crosswalk video frames (dataset terms forbid redistribution)
+/final_submission/final_presentation.pptx
+/final_submission/demo/
+/final_submission/figures/strip_*.png
+/final_submission/figures/full_frame_with_region.jpg

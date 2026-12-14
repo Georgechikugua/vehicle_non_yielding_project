@@ -1,4 +1,4 @@
-"""Compare event classifiers on a shared cache of frozen ResNet18 frame features."""
+"""Compare event classifiers on a shared cache of frozen frame features (ResNet18 or DINOv2 ViT-S/14)."""
 
 import argparse
 from collections import Counter, defaultdict
@@ -13,6 +13,7 @@ from torch import nn
 
 from .baseline import load_cached_features, standardize_from_training
 from .cli import write_csv
+from .features import BACKBONES, backbone_recipe
 from .metrics import classification_metrics
 from .splits import read_manifest
 from .validation import digest, prediction_rows
@@ -34,20 +35,20 @@ DEFAULTS = {
 
 
 class MeanPoolHead(nn.Module):
-    def __init__(self):
+    def __init__(self, feature_size=FEATURE_SIZE, outputs=2):
         super().__init__()
-        self.head = nn.Linear(FEATURE_SIZE, 2)
+        self.head = nn.Linear(feature_size, outputs)
 
     def forward(self, features):
         return self.head(features.mean(dim=1))
 
 
 class GRUHead(nn.Module):
-    def __init__(self, hidden_size, dropout):
+    def __init__(self, hidden_size, dropout, feature_size=FEATURE_SIZE, outputs=2):
         super().__init__()
-        self.encoder = nn.GRU(FEATURE_SIZE, hidden_size, batch_first=True)
+        self.encoder = nn.GRU(feature_size, hidden_size, batch_first=True)
         self.dropout = nn.Dropout(dropout)
-        self.head = nn.Linear(hidden_size, 2)
+        self.head = nn.Linear(hidden_size, outputs)
 
     def forward(self, features):
         _, final_hidden = self.encoder(features)
@@ -55,30 +56,44 @@ class GRUHead(nn.Module):
 
 
 class TransformerHead(nn.Module):
-    def __init__(self, width, heads, feedforward_width, dropout):
+    def __init__(self, width, heads, feedforward_width, dropout, feature_size=FEATURE_SIZE, outputs=2):
         super().__init__()
-        self.project = nn.Linear(FEATURE_SIZE, width)
+        self.project = nn.Linear(feature_size, width)
         self.position = nn.Parameter(torch.empty(1, FRAME_COUNT, width))
         nn.init.normal_(self.position, std=0.02)
         self.encoder = nn.TransformerEncoderLayer(
             width, heads, feedforward_width, dropout=dropout, activation="gelu", batch_first=True
         )
-        self.head = nn.Linear(width, 2)
+        self.head = nn.Linear(width, outputs)
 
     def forward(self, features):
         positioned = self.project(features) + self.position
         return self.head(self.encoder(positioned).mean(dim=1))
 
 
-def build_model(name, config):
+def uses_bce(config):
+    """bce_pos_weight: one violation logit and BCE with pos_weight; otherwise the original two-class CE."""
+    loss = config.get("loss", "cross_entropy")
+    if loss not in ("cross_entropy", "bce_pos_weight"):
+        raise ValueError(f"Unknown loss: {loss}")
+    return loss == "bce_pos_weight"
+
+
+def violation_scores(logits, config):
+    """Probability of official class 0 (violation) from the head's logits."""
+    return torch.sigmoid(logits[:, 0]) if uses_bce(config) else logits.softmax(dim=1)[:, 0]
+
+
+def build_model(name, config, feature_size=FEATURE_SIZE):
+    outputs = 1 if uses_bce(config) else 2
     if name == "mean_pool":
-        return MeanPoolHead()
+        return MeanPoolHead(feature_size, outputs)
     if name == "gru":
-        return GRUHead(config["gru_hidden_size"], config["dropout"])
+        return GRUHead(config["gru_hidden_size"], config["dropout"], feature_size, outputs)
     if name == "transformer":
         return TransformerHead(
             config["transformer_embed_dim"], config["transformer_heads"],
-            config["transformer_mlp_dim"], config["dropout"],
+            config["transformer_mlp_dim"], config["dropout"], feature_size, outputs,
         )
     raise ValueError(f"Unknown model: {name}")
 
@@ -107,9 +122,10 @@ def load_inputs(train_path, validation_path, cache_path, config):
     if len({row["clip_id"] for row in rows}) != len(rows):
         raise ValueError("Comparison manifests contain duplicate clips")
     features, labels, metadata = load_cached_features(cache_path, rows)
-    expected_recipe = {
-        "backbone": "resnet18",
-        "weights": "IMAGENET1K_V1",
+    backbone = metadata.get("backbone")
+    if backbone not in BACKBONES:
+        raise ValueError(f"Unsupported feature backbone: {backbone}")
+    expected_recipe = backbone_recipe(backbone) | {
         "frame_count": FRAME_COUNT,
         "decode_policy": "sequential_from_frame_zero",
         "crop_policy": "official_vr_scene_direction",
@@ -117,8 +133,8 @@ def load_inputs(train_path, validation_path, cache_path, config):
         "normalization": "ImageNet mean/std",
     }
     if any(metadata.get(key) != value for key, value in expected_recipe.items()):
-        raise ValueError("Comparison requires sequentially decoded, frozen ResNet18 frame features")
-    if features.shape != (len(rows), FRAME_COUNT, FEATURE_SIZE) or not np.isfinite(features).all():
+        raise ValueError("Comparison requires sequentially decoded, frozen frame features with a pinned recipe")
+    if features.shape != (len(rows), FRAME_COUNT, BACKBONES[backbone]) or not np.isfinite(features).all():
         raise ValueError("Feature cache has unexpected dimensions or nonfinite values")
     return training, validation, features, labels, metadata
 
@@ -176,7 +192,7 @@ def check_models(config, device, features=None):
     batch = torch.as_tensor(features, dtype=torch.float32, device=device)
     results = {}
     for name in MODEL_NAMES:
-        model = build_model(name, config).to(device).eval()
+        model = build_model(name, config, batch.shape[-1]).to(device).eval()
         with torch.inference_mode():
             logits = model(batch)
         if logits.shape != (len(batch), 2) or not torch.isfinite(logits).all():
@@ -193,8 +209,9 @@ def train_comparison(model_name, config, inputs, output, device, input_hashes):
     n_train = len(training)
     batch_size = config["batch_size"]
     threshold = config["threshold"]
+    feature_size = features.shape[-1]
     normalized, mean, std = standardize_from_training(
-        features.reshape(-1, FEATURE_SIZE), n_train * FRAME_COUNT
+        features.reshape(-1, feature_size), n_train * FRAME_COUNT
     )
     x = torch.from_numpy(normalized.reshape(features.shape)).to(device)
     y = torch.from_numpy(labels).to(device)
@@ -206,10 +223,18 @@ def train_comparison(model_name, config, inputs, output, device, input_hashes):
     torch.backends.cudnn.benchmark = False
     shuffle = torch.Generator(device=device).manual_seed(seed)
 
-    model = build_model(model_name, config).to(device)
+    model = build_model(model_name, config, feature_size).to(device)
     counts = np.bincount(labels[:n_train], minlength=2)
-    weights = n_train / (2 * counts) if config["class_weighting"] == "inverse_frequency" else np.ones(2)
-    criterion = nn.CrossEntropyLoss(weight=torch.as_tensor(weights, device=device, dtype=torch.float32))
+    if uses_bce(config):
+        # Violation (official class 0) is the positive target; pos_weight = negatives / positives in training.
+        weights = np.array([counts[1] / counts[0]])
+        bce = nn.BCEWithLogitsLoss(pos_weight=torch.as_tensor(weights, device=device, dtype=torch.float32))
+
+        def criterion(logits, targets):
+            return bce(logits[:, 0], (targets == 0).float())
+    else:
+        weights = n_train / (2 * counts) if config["class_weighting"] == "inverse_frequency" else np.ones(2)
+        criterion = nn.CrossEntropyLoss(weight=torch.as_tensor(weights, device=device, dtype=torch.float32))
     optimizer = torch.optim.AdamW(
         model.parameters(), lr=config["learning_rate"], weight_decay=config["weight_decay"]
     )
@@ -232,7 +257,7 @@ def train_comparison(model_name, config, inputs, output, device, input_hashes):
             validation_logits = torch.cat([model(batch) for batch in x[n_train:].split(batch_size)])
             train_loss = float(criterion(training_logits, y[:n_train]).cpu())
             validation_loss = float(criterion(validation_logits, y[n_train:]).cpu())
-            scores = validation_logits.softmax(dim=1)[:, 0].cpu().numpy()
+            scores = violation_scores(validation_logits, config).cpu().numpy()
         if not np.isfinite(train_loss) or not np.isfinite(validation_loss):
             raise ValueError(f"Nonfinite training or validation loss on epoch {epoch}")
         metrics = classification_metrics(labels[n_train:], scores, threshold)
@@ -256,7 +281,7 @@ def train_comparison(model_name, config, inputs, output, device, input_hashes):
     model.load_state_dict(checkpoint["head"])
     with torch.inference_mode():
         logits = torch.cat([model(batch) for batch in x[n_train:].split(batch_size)])
-        scores = logits.softmax(dim=1)[:, 0].cpu().numpy()
+        scores = violation_scores(logits, config).cpu().numpy()
     validation_labels = labels[n_train:]
     metrics = classification_metrics(validation_labels, scores, threshold)
     majority = classification_metrics(validation_labels, np.zeros(len(validation)), threshold)
@@ -293,6 +318,7 @@ def train_comparison(model_name, config, inputs, output, device, input_hashes):
         "input_sha256": input_hashes,
         "training_data": describe(training),
         "validation_data": describe(validation),
+        "loss": config.get("loss", "cross_entropy"),
         "class_weights": weights.tolist(),
         "validation_metrics": metrics,
         "always_non_violation_validation": majority,
@@ -320,8 +346,11 @@ def main():
     parser.add_argument("--validation-manifest", type=Path, default=Path("manifests/cv1_validation_expanded.csv"))
     parser.add_argument("--real-input", action="store_true", help="Check the prepared cache and run a sample forward pass")
     parser.add_argument("--output", type=Path, help="New output directory for a single training run")
+    parser.add_argument("--seed", type=int, help="Override the configuration seed for this run")
     args = parser.parse_args()
     config = DEFAULTS | (json.loads(args.config.read_text(encoding="utf-8")) if args.config else {})
+    if args.seed is not None:
+        config["seed"] = args.seed
     if args.stage == "train":
         if not args.config or not args.model or not args.output:
             parser.error("train requires --config, --model and --output")
@@ -333,7 +362,10 @@ def main():
             parser.error("epochs and batch_size must be positive integers")
         if not 0 < config["threshold"] < 1 or not 0 < config["recall_target"] <= 1:
             parser.error("threshold must be in (0, 1) and recall_target in (0, 1]")
-        if config["class_weighting"] not in ("inverse_frequency", "uniform"):
+        if uses_bce(config):
+            if config["class_weighting"] != "pos_weight_negatives_over_positives":
+                parser.error("bce_pos_weight requires class_weighting pos_weight_negatives_over_positives")
+        elif config["class_weighting"] not in ("inverse_frequency", "uniform"):
             parser.error("class_weighting must be inverse_frequency or uniform")
         os.environ.setdefault("CUBLAS_WORKSPACE_CONFIG", ":4096:8")
     device = torch.device(args.device or ("cuda" if args.stage == "train" else "cpu"))

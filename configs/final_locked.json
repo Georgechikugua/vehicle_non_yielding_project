@@ -1,0 +1,85 @@
+{
+  "locked_at": "2026-12-14 22:19:10",
+  "selection": "highest mean validation AP over seeds among the six backbone x head combinations",
+  "ensemble": "mean of the seeds' violation probabilities",
+  "threshold_rule": "highest validation violation F1 of the ensemble over attainable thresholds (score >= threshold is violation)",
+  "backbone": "resnet18",
+  "head": "gru",
+  "seeds": [
+    0,
+    1,
+    2
+  ],
+  "checkpoints": [
+    "outputs/final/step3/resnet18__gru__seed0/best_head.pt",
+    "outputs/final/step3/resnet18__gru__seed1/best_head.pt",
+    "outputs/final/step3/resnet18__gru__seed2/best_head.pt"
+  ],
+  "checkpoint_sha256": [
+    "b6c3b04c12f77460ab14f58e466e308fdfb7eda6c2fedf64893c181662a333a3",
+    "93f01381b7eb8d9f4f1c1b5e0022f9bde6c695c3ae144fab83614715b1a7a89e",
+    "a0bfd7652ae1a996825a8f1b39184dfc5d67657b5288552b733f9dcb72c1ce6e"
+  ],
+  "trainval_feature_cache_sha256": "bf4077a3dc8016c495297cf6c329ebd58fc4c2daf464111a39634a84f3a73a9b",
+  "temporal_config": "configs/final_temporal.json",
+  "temporal_config_sha256": "91b804dd1ca0cd5ad961684737e565acf2987d218ba4b3c8c5acc743f2f2c79b",
+  "threshold": 0.25191558462878066,
+  "combination_mean_validation_ap": [
+    0.5224485838909889,
+    0.03969237869527435
+  ],
+  "seed_validation_ap": [
+    0.4786032788269682,
+    0.5328093661430107,
+    0.555933106702988
+  ],
+  "ensemble_validation_at_threshold": {
+    "accuracy": 0.6884154460719041,
+    "violation_precision": 0.41333333333333333,
+    "violation_recall": 0.6813186813186813,
+    "violation_f1": 0.5145228215767634,
+    "average_precision": 0.5479263204045699,
+    "pr_auc_trapezoidal": 0.5466941207942427,
+    "violation_prevalence": 0.24234354194407456,
+    "threshold": 0.25191558462878066,
+    "confusion_matrix_label_order": [
+      "non_violation",
+      "violation"
+    ],
+    "confusion_matrix": [
+      [
+        393,
+        176
+      ],
+      [
+        58,
+        124
+      ]
+    ]
+  },
+  "ensemble_validation_at_0_5": {
+    "accuracy": 0.7416777629826897,
+    "violation_precision": 0.46875,
+    "violation_recall": 0.4945054945054945,
+    "violation_f1": 0.48128342245989303,
+    "average_precision": 0.5479263204045699,
+    "pr_auc_trapezoidal": 0.5466941207942427,
+    "violation_prevalence": 0.24234354194407456,
+    "threshold": 0.5,
+    "confusion_matrix_label_order": [
+      "non_violation",
+      "violation"
+    ],
+    "confusion_matrix": [
+      [
+        467,
+        102
+      ],
+      [
+        92,
+        90
+      ]
+    ]
+  },
+  "official_test_used_before_lock": false
+}

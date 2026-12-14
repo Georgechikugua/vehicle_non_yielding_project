@@ -1,0 +1,26 @@
+{
+  "benchmark": "cross-video",
+  "train_manifest": "manifests/cv1_train.csv",
+  "validation_manifest": "manifests/cv1_validation.csv",
+  "test_manifest": "manifests/cv1_test.csv",
+  "expected": {
+    "train": {"events": 3025, "violations": 792, "videos": 48},
+    "validation": {"events": 751, "violations": 182, "videos": 12},
+    "test": {"events": 3948, "violations": 998, "videos": 60}
+  },
+  "published_metadata": [
+    "data/reference/crosswalk/figshare_part1.json",
+    "data/reference/crosswalk/figshare_part2.json",
+    "data/reference/crosswalk/figshare_part3.json"
+  ],
+  "decode_policy": "sequential_from_frame_zero",
+  "frame_count": 16,
+  "crop_policy": "official_vr_scene_direction",
+  "image_size": [224, 224],
+  "feature_batch_size": 64,
+  "backbones": ["resnet18", "dinov2_vits14"],
+  "output_dir": "outputs/final",
+  "legacy_frame_cache": "outputs/temporal_preparation/frames.npy",
+  "lock_file": "configs/final_locked.json",
+  "sample_seed": 42
+}
